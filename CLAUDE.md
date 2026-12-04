@@ -5,7 +5,7 @@ Orara Labs is a health technology implementation consultancy and product studio.
 ## Stack
 - Astro (static output), MDX content collections. Node 22+.
 - `npm run dev` for local, `npm run build` outputs to `dist/`.
-- Deployed by Cloudflare Pages from `main`. Build command `npm run build`, output directory `dist`.
+- Deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`), built from `main` via Workers Builds. Build command `npm run build`, deploy command `npx wrangler deploy`.
 - Design tokens live in `src/styles/tokens.css`. Use tokens, never hard-coded values in components.
 - Work entries are MDX files in `src/content/work/` (schema in `src/content.config.ts`). Each gets a page at `/work/<file-name>`.
 - `legacy/` is the archived 2025 portfolio. It is not built or deployed. Do not edit it except to remove problems.
