@@ -13,4 +13,15 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+const method = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/method' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    chapter: z.number(),
+    part: z.string(),
+    status: z.enum(['outline', 'draft']).default('draft'),
+  }),
+});
+
+export const collections = { work, method };

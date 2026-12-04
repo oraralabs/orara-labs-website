@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const chapters = (await getCollection('method')).sort((a, b) => a.data.chapter - b.data.chapter);
+---
+<Base title="Method guide" description="An open guide to implementing health technology so it sticks. Draft v0.">
+  <section class="section first">
+    <div class="container">
+      <p class="eyebrow">Method guide · Draft v0</p>
+      <h1>How to implement health technology so it sticks.</h1>
+      <p class="lede">An open guide, written in public. This is a first draft. Chapters are marked as drafts or outlines, and will change.</p>
+      <ol class="chapters">
+        {chapters.map((c) => (
+          <li>
+            <a href={`/method/${c.id}`}>
+              <span class="meta">{c.data.part} · {c.data.status === 'outline' ? 'Outline' : 'Draft'}</span>
+              <h3>{c.data.title}</h3>
+              <p>{c.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p>Feedback is welcome at <a href="mailto:hello@oraralabs.com">hello@oraralabs.com</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .first { border-top: 0; }
+  h1 { font-size: var(--text-2xl); max-width: 24ch; }
+  .lede { font-size: var(--text-lg); color: var(--color-text-muted); }
+  .chapters { list-style: none; padding: 0; margin: var(--space-8) 0; display: grid; gap: var(--space-4); }
+  .chapters a { display: block; padding: var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius); background: #fff; color: inherit; text-decoration: none; }
+  .chapters a:hover { border-color: var(--color-accent-strong); }
+  .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-accent-strong); }
+  h3 { margin-top: var(--space-2); }
+  p { margin: 0; }
+  .chapters p { color: var(--color-text-muted); font-size: var(--text-sm); }
+</style>

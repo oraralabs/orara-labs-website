@@ -1,0 +1,53 @@
+---
+title: "Phase 3: Design the handover"
+summary: Plan the transfer of the system to the people who will run and use it, as carefully as the build.
+chapter: 4
+part: Phases
+status: draft
+---
+
+{/* GUESS: the "three handovers" split (to users, to owners, to the future) is a proposed way of organising the phase. Test against a real project. */}
+{/* TODO(Amr): Add one worked example using invented, synthetic organisations. Do not base it on any real employer, client or system. */}
+
+This is the core of the method. The thesis is that technology fails in the handover, so the handover deserves its own design phase, with its own deliverables, rather than being a training session in the last fortnight.
+
+## The aim
+
+A plan, agreed with the people who will receive the system, for how it moves from the project team into everyday use and ownership.
+
+## Three handovers
+
+A go-live involves three transfers. They are often confused.
+
+**To users: how the work will actually change.** Redesign the workflow around the system, not the system around a diagram. Decide who does which step, what they need on screen or in hand at the moment of use, and what they do when the system is down or wrong. Training teaches how the software works. Workflow design decides whether anyone can do their job with it on a busy shift.
+
+**To owners: who keeps it alive.** Name the roles for configuration, support, data quality, change requests and reporting. Write the decisions these roles may make without escalation. Hand over documentation, access, and a list of known faults and workarounds. A system with no one empowered to adjust it will drift away from the work.
+
+**To the future: how it will keep fitting.** Plan the first review at a fixed date, with the people and the data to hold it. Work changes, staff turn over and software is updated. The handover includes a mechanism for noticing and responding, not just a final state.
+
+## Steps
+
+**1. Design the moment of use.** Take the three to five most frequent tasks. For each, write what the person sees, what they enter, what happens next, and what they do if it does not work. Prefer prototypes and walk-throughs with real users over documents.
+
+**2. Design the intake.** Look hard at what information is captured, when and by whom. If downstream steps (reports, routing, decision support, automation) depend on information captured at intake, the intake design sets a ceiling on everything after it. Make the information needed easy to supply and hard to skip, and say which fields are required for the system to work as intended.
+
+**3. Choose strategies deliberately.** Use the ERIC list as a vocabulary. For each risk found in Phase 2, pick one or two strategies that address it, and say who will do them. Avoid defaulting to training for everything.
+
+**4. Write the handover agreement.** One page. It lists who is receiving what, what condition it is in, what support exists for how long, what the receiving team has agreed to, and the date of the first review.
+
+**5. Plan for harm.** Using the socio-technical dimensions and the literature on unintended consequences, list the ways the system could make work harder or less safe in practice: workarounds, alert overload, loss of information in transfer, extra work moved to a different person. Assign each a check and an owner.
+
+## Common ways this goes wrong
+
+- Training is treated as the handover.
+- The receiving team learns about their ownership at go-live.
+- The intake is designed for the system's convenience and the work's inconvenience.
+- Unintended consequences are discussed but nobody is assigned to look for them.
+
+## Check before moving on
+
+- A moment-of-use description for the main tasks, tried with real users.
+- A written intake design, with required information stated.
+- Named owners and the decisions they may make.
+- A signed-off handover agreement and a dated first review.
+- A short list of harms to watch for, each with an owner.
