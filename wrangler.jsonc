@@ -6,6 +6,10 @@
     { "pattern": "oraralabs.com", "custom_domain": true },
     { "pattern": "www.oraralabs.com", "custom_domain": true }
   ],
+  // Branch builds run `wrangler preview`, which needs a previews block.
+  // An empty block gives previews the same settings as production, minus the
+  // custom domains (preview builds never take over oraralabs.com).
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
