@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import HandoverDemo from '../components/HandoverDemo.astro';
 ---
 <Base title="Demo: the handover" description="A short interactive demo on synthetic data. Run a fictional hospital rollout and see where it stalls between go-live and everyday use.">
-  <section class="intro">
+  <section class="page-head">
     <div class="container">
       <p class="eyebrow">Interactive demo · v1</p>
       <h1>The handover</h1>
@@ -19,9 +19,6 @@ import HandoverDemo from '../components/HandoverDemo.astro';
 </Base>
 
 <style>
-  .intro { padding-block: var(--space-16) var(--space-8); }
-  h1 { font-size: var(--text-hero); font-weight: 700; margin-bottom: var(--space-4); }
-  .lede { font-size: var(--text-lg); max-width: 60ch; }
-  .note { font-size: var(--text-sm); color: var(--color-text-muted); }
-  .stage { padding-bottom: var(--space-8); }
+  .note { font-size: var(--text-sm); color: var(--color-on-ink-muted); max-width: 60ch; }
+  .stage { padding-block: var(--space-12) var(--space-8); }
 </style>
