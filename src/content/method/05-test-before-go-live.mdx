@@ -1,0 +1,75 @@
+---
+title: "Phase 4: Test before go-live"
+summary: How to find out what a tool does with the information your setting actually produces, using synthetic data, before anyone relies on it.
+chapter: 5
+part: Phases
+status: draft
+---
+
+{/* CAPSTONE CLEARANCE FLAG: This chapter describes the research QUESTION and METHOD of the university capstone only, in general terms. It states no findings and presents no result as an Orara offer or product. Do not add findings, numbers from the capstone, the host organisation, or the supervisor without clearance from Prof. Adam Dunn (and likely eHealth NSW). Any move to package this as a service or tool is a clearance question. */}
+{/* TODO(Amr): Review the whole chapter against the clearance rule before merge. */}
+{/* TODO(Amr): The review behind the sentence in "Why this matters" is your unpublished BIDH5001 coursework. Either cite the underlying papers only, or say it is an unpublished review. Confirm you are comfortable with that wording. */}
+{/* GUESS: the generalisation from ticket routing to other health tools is my extension of the method. The capstone itself tested one setting only. */}
+
+Most tools are tested on tidy data from a past period, then used on the messy data of a busy day. This phase is about closing that gap on purpose, before go-live, without putting any real patient or staff data at risk.
+
+## The aim
+
+Know, with evidence you generated yourself, how the tool behaves when the information it receives is incomplete, ambiguous or unevenly spread, and what the people downstream will see when it fails.
+
+## Why this matters
+
+Published evaluations of automated tools often report a single score on historical data. In a small structured review of published studies of automated ticket routing (a useful test case because the task is common and the data is text), the author found that the properties of the data the tools were trained and tested on were rarely varied on purpose, and that common weaknesses included balancing data before splitting it and using labels that might not reflect the correct answer. The same pattern appears across health technology evaluation more widely: a headline figure, little on what the data looked like, and little on where and why the tool fails.
+
+One of those studies, for example, found that rebalancing the training data raised one measure (macro-averaged F1) while another (overall accuracy) fell. Which number you watch changes the story you tell. (Razma and Jurkus, 2026.)
+
+## The method in six moves
+
+The approach below comes from a controlled experiment design. The experiment is described here by its question and method only.
+
+**1. Name the properties of the data that could matter.** Three recur: *imbalance* (some outcomes are far more common than others), *ambiguity* (one case could reasonably belong to more than one outcome) and *under-specification* (the input does not carry enough information to tell outcomes apart). Pick the ones that plausibly affect your tool. Keep surface noise, such as typing errors, separate from missing information. They are different problems.
+
+**2. Build synthetic data with known answers.** Create invented cases from a taxonomy you define, so the correct outcome of each is known by construction. This removes label error as an explanation for failure. It also means no real patient, staff or organisational data is used or exposed at any point. The trade-off is realism: synthetic data tests behaviour, not real-world performance.
+
+**3. Turn each property up in known doses.** Apply each property to a stated share of cases, for example none, a quarter and a half, and cross them in a grid. Because you set the dose, any change in performance can be traced to it.
+
+**4. Hold everything else still.** Fix the tool, its settings and the test set. Change only the data. If you change the tool and the data at once, you cannot tell which made the difference.
+
+**5. Use matched test sets.** Score the same underlying cases in clean and degraded form, so you can compare case by case rather than group against group. Keep the test set separate from training, including by wording and structure, and check for overlap. Do any rebalancing of data after splitting, never before, or copies of training cases can leak into the test set.
+
+**6. Look at the failures, not only the score.** Ask where the failed cases went and what they have in common. A failed case that lands somewhere plausible is a different operational problem from one that lands anywhere. Report more than one measure, say how any average was calculated, and show variation across repeated runs, not a single run.
+
+## Write predictions down first
+
+Before running anything, write down what you expect and what result would count as wrong, and date it in version control. This is pre-registration (Nosek and colleagues, 2018). It matters most when the same person builds the data and runs the analysis, because it limits the temptation to tune either to fit. If you change the plan after seeing results, record the change and the reason.
+
+## When the tool is an AI model
+
+For tools that make predictions from data, use the reporting and appraisal guidance written for them: TRIPOD+AI for reporting (Collins and colleagues, 2024) and PROBAST+AI for assessing risk of bias (Moons and colleagues, 2025). Both were developed for clinical prediction models. They are a good checklist for what a trustworthy test of any such tool should describe, even outside strictly clinical settings.
+
+## What this is not
+
+Synthetic testing does not replace validation on real data under proper governance. It tells you how a tool is likely to behave under known conditions. It does not tell you how a particular service will perform. Using real data needs formal approval, and nothing in this guide asks for it.
+
+## Common ways this goes wrong
+
+- The test uses the same wording or templates as the training data.
+- Only one score is reported, or the averaging method is not stated.
+- The tool and the data are changed together.
+- Failures are counted but not examined.
+- The synthetic data is presented as if it were real-world evidence.
+
+## Check before moving on
+
+- A list of data properties that could matter, with reasons.
+- A synthetic test set with known answers, held apart from training.
+- Dated predictions written before the first run.
+- Results on more than one measure, with variation across runs, and a look at the failures.
+- A plain statement of what the testing does not show.
+
+## Further reading
+
+- Razma A, Jurkus R. AI-based classification of IT support requests in enterprise service management systems. Systems. 2026;14(2):223.
+- Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. The preregistration revolution. Proceedings of the National Academy of Sciences. 2018;115(11):2600-2606.
+- Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378.
+- Moons KGM, Damen JAA, Kaul T, et al. PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods. BMJ. 2025;388:e082505.

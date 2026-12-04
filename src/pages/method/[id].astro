@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('method');
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+<Base title={item.data.title} description={item.data.summary}>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Method guide · {item.data.part} · {item.data.status === 'outline' ? 'Outline' : 'Draft v0'}</p>
+      <h1>{item.data.title}</h1>
+      <p class="lede">{item.data.summary}</p>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose"><Content /></div>
+      <p class="back"><a href="/method">← Back to the guide</a></p>
+    </div>
+  </article>
+</Base>
+<style>
+  .section { padding-top: var(--space-16); }
+  .back { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-line); font-weight: 600; }
+</style>
