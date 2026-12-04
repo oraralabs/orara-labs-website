@@ -1,11 +1,40 @@
 ---
-title: Capstone research on health system implementation
-summary: Master's capstone research at the University of Sydney on how clinical information systems are adopted in practice.
+title: When tickets are vague
+summary: A controlled experiment on whether automated ticket routing still works when the tickets are incomplete or ambiguous, run on synthetic health IT service desk data.
 kind: Research
-year: 2025
+year: 2026
 order: 1
 ---
 
-{/* TODO(Amr): Describe the research question and method only. Do not publish or productise the finding until Prof. Adam Dunn (and likely eHealth NSW) have cleared it. No real data, no host organisation branding without written permission. */}
+{/* TODO(Amr): Findings, practice implications and any mention of the host organisation, supervisor or journal are held back until Prof. Adam Dunn (and likely eHealth NSW) have cleared them. Draft findings text is in the PR description. Do not add productised language or an Orara offer to this page. */}
 
-Write-up coming. This page will describe the question and the method. The finding itself will be shared once it has been cleared for publication.
+This was a Master of Digital Health and Data Science capstone project at the University of Sydney. It asks a question that matters to anyone running a health IT service desk: how well can software route a request for help when the request is vague?
+
+## The question
+
+When a clinician reports a problem with a hospital system, the report becomes a ticket: a short written description that must reach the right resolver team. Software that reads the text can suggest or choose that team. It is usually judged on historical tickets, with little attention to how complete or clear those tickets were.
+
+The project asked how three properties of a set of tickets change the routing performance of a fixed classifier, and what the tickets that fail have in common:
+
+- **Class imbalance.** Some teams receive far more tickets than others.
+- **Ambiguity.** One problem is described in the vocabulary of more than one team.
+- **Under-specification.** The ticket does not carry the information needed to tell teams apart.
+
+## The method
+
+The study was an experiment, not a survey of real tickets. That choice was deliberate.
+
+- **Synthetic tickets only.** Tickets were generated from an invented taxonomy of 12 assignment groups in four families. Every label is correct by construction. No real service desk, patient or staff data was used at any point.
+- **One fixed classifier.** A frozen general-purpose sentence encoder with logistic regression, with no tuning. Only the tickets changed between conditions, so differences reflect the data and not the model.
+- **Known doses of vagueness.** Ambiguity and under-specification were each applied to 0, 25 or 50 per cent of tickets, in a three by three grid, with three random seeds per cell. Class imbalance was studied separately on clean data.
+- **Matched test sets.** The same 2,400 test tickets were scored in clean and degraded form, using templates and wordings held out from training.
+- **Predictions written down first.** The hypotheses and decision rules were committed to a project repository before any pilot result was seen. Changes after that were dated and disclosed.
+- **Failure analysis.** Beyond headline scores, the work looked at where misrouted tickets went and which words set them apart.
+
+## What was learned
+
+<p class="todo">Findings held back pending clearance from Prof. Adam Dunn and likely eHealth NSW. This section will be added once cleared.</p>
+
+## Limits
+
+The data is synthetic and the generator builds in its own vocabulary overlap, so absolute scores say nothing about any real service desk. The result is a way of testing routing tools, not evidence about a real organisation. Validation on real tickets would need formal approval for data use, which was not sought.
