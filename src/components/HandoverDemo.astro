@@ -160,12 +160,12 @@
     const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="tick">${Math.round(v * 100)}%</text>`).join('');
     const ticks = [0, 4, 8, 12, 16, 20, 24].map((w) => `<text x="${x(w)}" y="${H - 12}" text-anchor="middle" class="tick">${w}</text>`).join('');
     const mark = `<line x1="${x(8)}" x2="${x(8)}" y1="${T}" y2="${H - B}" class="mark"/><text x="${x(8) + 6}" y="${T + 12}" class="tick">week 8: steering committee</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart over 26 weeks. Logins reported by the dashboard compared with use as designed on the ward.">
+    return `<svg viewBox="0 0 ${W} ${H + 16}" role="img" aria-label="Line chart over 26 weeks. Logins reported by the dashboard compared with use as designed on the ward.">
       ${grid}${ticks}${mark}
       <path d="${gap}" class="gap"/>
       <path d="${path(logins)}" class="l-login"/>
       <path d="${path(designed)}" class="l-used"/>
-      <text x="${W / 2}" y="${H}" text-anchor="middle" class="tick">weeks after go-live</text>
+      <text x="${W / 2}" y="${H + 12}" text-anchor="middle" class="tick">weeks after go-live</text>
     </svg>`;
   }
 
