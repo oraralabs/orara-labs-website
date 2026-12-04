@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "orara-labs-website",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "oraralabs.com", "custom_domain": true },
+    { "pattern": "www.oraralabs.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
