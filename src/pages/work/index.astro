@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkList from '../../components/WorkList.astro';
+---
+<Base title="Work" description="Research, talks and writing from Orara Labs.">
+  <section class="section first">
+    <div class="container">
+      <p class="eyebrow">Work</p>
+      <h1>Work</h1>
+      <WorkList />
+    </div>
+  </section>
+</Base>
+<style>.first { border-top: 0; } h1 { font-size: var(--text-2xl); }</style>

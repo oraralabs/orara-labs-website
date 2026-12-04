@@ -1,0 +1,43 @@
+/* Orara Labs design tokens. Change values here, not in components. */
+:root {
+  /* Colour: deep ink base carried over from the 2025 site, cyan from the logo mark */
+  --color-ink: #0e0023;
+  --color-ink-2: #1a0b36;
+  --color-paper: #f7f6f2;
+  --color-text: #1b1630;
+  --color-text-muted: #5c566e;
+  --color-line: #e2dfd6;
+  --color-accent: #7fd3e2;       /* logo cyan */
+  --color-accent-strong: #1f8fa6;
+  --color-violet: #3a10b0;
+
+  /* Type */
+  --font-display: 'Montserrat Alternates', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2rem, 4vw, 2.75rem);
+  --text-hero: clamp(2.5rem, 6vw, 4.25rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.6;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --measure: 68ch;
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 10px;
+}
