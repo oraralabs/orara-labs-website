@@ -1,15 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
+const parts = [
+  { n: '01', t: 'Why implementations stall', d: 'Where technology that works in testing loses momentum in everyday use.' },
+  { n: '02', t: 'The handover', d: 'What has to be true between go-live and routine use, and who owns it.' },
+  { n: '03', t: 'Making it stick', d: 'Practical steps teams can apply, with worked examples on synthetic data.' },
+];
 ---
 <Base title="Method guide" description="An open guide to implementing health technology so it sticks. Coming soon.">
-  <section class="section first">
+  <section class="page-head">
     <div class="container">
       <p class="eyebrow">Method guide</p>
       <h1>Coming soon.</h1>
-      <!-- TODO(Amr): Outline of the guide once drafted. -->
-      <p>An open guide to implementing health technology so it sticks. It will be written in the open and published here chapter by chapter.</p>
+      <p class="lede">An open guide to implementing health technology so it sticks. It will be written in the open and published here chapter by chapter.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <!-- TODO(Amr): Replace this outline with the real chapter list once drafted. -->
+      <p class="eyebrow reveal">Planned shape</p>
+      <h2 class="reveal">What the guide will cover</h2>
+      <ol class="parts">
+        {parts.map((p, i) => (
+          <li class="reveal" style={`--d:${i * 100}ms`}><span class="n">{p.n}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+        ))}
+      </ol>
+      <p class="muted">The outline is indicative and will change as chapters are written.</p>
       <p>Email <a href="mailto:hello@oraralabs.com">hello@oraralabs.com</a> to hear when the first chapter is out.</p>
     </div>
   </section>
 </Base>
-<style>.first { border-top: 0; } h1 { font-size: var(--text-2xl); }</style>
+<style>
+  .parts { list-style: none; margin: var(--space-8) 0; padding: 0; display: grid; gap: var(--space-4); }
+  .parts li { display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-4); align-items: start; padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .n { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .parts h3 { margin: 0 0 var(--space-1); }
+  .parts p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+</style>

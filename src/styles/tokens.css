@@ -1,28 +1,45 @@
 /* Orara Labs design tokens. Change values here, not in components. */
 :root {
-  /* Colour: deep ink base carried over from the 2025 site, cyan from the logo mark */
-  --color-ink: #0e0023;
-  --color-ink-2: #1a0b36;
-  --color-paper: #f7f6f2;
-  --color-text: #1b1630;
-  --color-text-muted: #5c566e;
-  --color-line: #e2dfd6;
-  --color-accent: #7fd3e2;       /* logo cyan */
-  --color-accent-strong: #1f8fa6;
-  --color-violet: #3a10b0;
+  /* Colour: deep ink and violet from the 2025 site, cyan from the logo mark */
+  --color-ink: #0b0020;
+  --color-ink-2: #150836;
+  --color-ink-3: #231152;
+  --color-paper: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-text: #17112b;
+  --color-text-muted: #5a5474;
+  --color-line: #e3e0ee;
+  --color-accent: #7fd3e2;        /* logo cyan */
+  --color-accent-strong: #167a91; /* cyan with AA contrast on paper */
+  --color-violet: #5a2be0;
+  --color-violet-soft: #a78bfa;
+  --color-on-ink: #f2effa;
+  --color-on-ink-muted: #b4aed0;
+  --color-line-on-ink: rgba(255, 255, 255, 0.12);
+  --color-glass: rgba(11, 0, 32, 0.62);
+
+  --gradient-brand: linear-gradient(100deg, var(--color-accent) 0%, var(--color-violet-soft) 100%);
+  --gradient-hero:
+    radial-gradient(60rem 36rem at 80% -10%, rgba(90, 43, 224, 0.55), transparent 60%),
+    radial-gradient(44rem 30rem at 0% 110%, rgba(127, 211, 226, 0.28), transparent 60%),
+    var(--color-ink);
 
   /* Type */
   --font-display: 'Montserrat Alternates', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --text-xs: 0.8125rem;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 0.75rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: 1.625rem;
-  --text-2xl: clamp(2rem, 4vw, 2.75rem);
-  --text-hero: clamp(2.5rem, 6vw, 4.25rem);
-  --leading-tight: 1.1;
-  --leading-body: 1.6;
+  --text-2xl: clamp(2rem, 4.2vw, 3rem);
+  --text-hero: clamp(2.6rem, 7.2vw, 5.4rem);
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+  --tracking-tight: -0.025em;
+  --tracking-label: 0.14em;
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -34,10 +51,23 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
+  --space-32: 8rem;
 
   /* Layout */
-  --measure: 68ch;
-  --container: 72rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --radius: 10px;
+  --measure: 66ch;
+  --container: 74rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --header-h: 4.25rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(23, 17, 43, 0.06), 0 12px 32px -12px rgba(58, 16, 176, 0.18);
+  --shadow-lift: 0 2px 4px rgba(23, 17, 43, 0.08), 0 28px 48px -16px rgba(58, 16, 176, 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 900ms;
 }
