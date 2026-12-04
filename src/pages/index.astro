@@ -1,66 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
+
+const stages = [
+  { n: '01', name: 'Procurement', note: 'The system is chosen and bought.' },
+  { n: '02', name: 'Go-live', note: 'The system is switched on.' },
+  { n: '03', name: 'Everyday use', note: 'People rely on it, or work around it.' },
+];
+const pillars = [
+  { t: 'Research', d: 'Study how clinical and administrative systems are adopted in practice, and where implementation breaks down.' },
+  { t: 'Method', d: 'Turn that research into an open, repeatable implementation method that teams can pick up and use.' },
+  { t: 'Tools', d: 'Build small, open tools and demos on synthetic data that make the method easier to apply.' },
+];
+const principles = [
+  { t: 'Open by default', d: 'The method guide is written in public, chapter by chapter, so it can be checked and challenged.' },
+  { t: 'Synthetic data only', d: 'Every demo and example uses invented data. No real patient or service desk records, ever.' },
+  { t: 'Evidence before claims', d: 'We describe what a study asked and how it was run before we say what it found.' },
+];
 ---
 <Base>
+  <!-- TODO(Amr): Confirm hero headline and lede against the final thesis wording. -->
   <section class="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="container">
       <p class="eyebrow">Health technology implementation</p>
-      <!-- TODO(Amr): Replace with the final thesis headline. -->
-      <h1 class="todo">Health technology fails in the handover, not the code.</h1>
-      <!-- TODO(Amr): Replace with the one-paragraph thesis. -->
-      <p class="lede todo">Placeholder thesis. Orara Labs studies why good health technology stalls between procurement and everyday clinical use, and turns what it learns into open, practical method.</p>
-      <a class="cta" href="#method">Read about the method guide</a>
+      <h1>Good health technology stalls in the <em>handover</em>, not the code.</h1>
+      <p class="lede">Orara Labs studies why health technology that works on paper falters between procurement and everyday clinical use, and turns what it learns into an open, practical method.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/method">Read about the method guide</a>
+        <a class="btn btn-ghost" href="/work">See the work</a>
+      </div>
+
+      <ol class="journey" aria-label="The path from procurement to everyday use">
+        {stages.map((s, i) => (
+          <>
+            <li class="stage">
+              <span class="node" aria-hidden="true"></span>
+              <span class="sn">{s.n}</span>
+              <strong>{s.name}</strong>
+              <span class="sd">{s.note}</span>
+            </li>
+            {i < stages.length - 1 && <li class={`link ${i === 1 ? 'gap' : 'solid'}`} aria-hidden="true">{i === 1 && <span class="tag">The handover</span>}</li>}
+          </>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="section" id="what-we-do">
     <div class="container">
-      <p class="eyebrow">What we do</p>
-      <h2>From deployed to actually used.</h2>
-      <div class="grid">
-        <div>
-          <h3>Research</h3>
-          <p>Study how clinical and administrative systems are adopted in practice, and where implementation breaks down.</p>
-        </div>
-        <div>
-          <h3>Method</h3>
-          <p>Turn that research into an open, repeatable implementation method that teams can pick up and use.</p>
-        </div>
-        <div>
-          <h3>Tools</h3>
-          <p>Build small, open tools and demos on synthetic data that make the method easier to apply.</p>
-        </div>
+      <p class="eyebrow reveal">What we do</p>
+      <h2 class="reveal">From deployed to actually used.</h2>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <div class="pillar reveal" style={`--d:${i * 100}ms`}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="work">
+  <section class="section tint" id="work">
     <div class="container">
-      <p class="eyebrow">Work</p>
-      <h2>Selected work</h2>
+      <div class="head">
+        <div>
+          <p class="eyebrow reveal">Work</p>
+          <h2 class="reveal">Selected work</h2>
+        </div>
+        <a class="all reveal" href="/work">All work →</a>
+      </div>
       <WorkList />
-      <p class="more"><a href="/work">All work</a></p>
     </div>
   </section>
 
-  <section class="section" id="method">
-    <div class="container method">
+  <section class="section" id="principles">
+    <div class="container">
+      <p class="eyebrow reveal">How we work</p>
+      <h2 class="reveal">Careful, open and checkable.</h2>
+      <ul class="principles">
+        {principles.map((p, i) => (
+          <li class="reveal" style={`--d:${i * 100}ms`}><h3>{p.t}</h3><p>{p.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band" id="method">
+    <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+    <div class="container inner">
       <p class="eyebrow">Method guide</p>
-      <h2>Coming soon.</h2>
-      <p>An open guide to implementing health technology so it sticks. Published in the open as it is written.</p>
-      <p><a href="/method">More on the method guide</a> or email <a href="mailto:hello@oraralabs.com">hello@oraralabs.com</a> to hear when it is out.</p>
+      <h2>An open guide to implementation that sticks.</h2>
+      <p>Coming soon, and published in the open as it is written. Email <a href="mailto:hello@oraralabs.com">hello@oraralabs.com</a> to hear when the first chapter is out.</p>
+      <a class="btn btn-primary" href="/method">More on the method guide</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding-block: var(--space-24) var(--space-16); }
-  h1 { font-size: var(--text-hero); max-width: 18ch; font-weight: 700; }
-  .lede { font-size: var(--text-lg); color: var(--color-text-muted); }
-  .cta { display: inline-block; margin-top: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--color-ink); color: #fff; border-radius: 999px; text-decoration: none; font-size: var(--text-sm); }
-  .cta:hover { background: var(--color-violet); }
-  .grid { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: var(--space-8); }
-  .grid h3 { border-top: 3px solid var(--color-accent); padding-top: var(--space-4); }
-  .more { margin-top: var(--space-6); }
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--gradient-hero); color: var(--color-on-ink); padding-block: var(--space-24) var(--space-16); }
+  .hero::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--color-line-on-ink) 1px, transparent 1px), linear-gradient(90deg, var(--color-line-on-ink) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(75% 85% at 70% 10%, #000, transparent 75%); opacity: .45; pointer-events: none; }
+  .hero > .container { position: relative; z-index: 1; }
+  .hero .eyebrow { color: var(--color-accent); }
+  h1 { font-size: var(--text-hero); max-width: 17ch; font-weight: 700; margin-bottom: var(--space-6); text-wrap: balance; }
+  h1 em { font-style: normal; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { color: var(--color-on-ink-muted); max-width: 54ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+  .aurora { position: absolute; inset: 0; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { width: 26rem; height: 26rem; right: -6rem; top: -8rem; background: var(--color-violet); }
+  .aurora i:nth-child(2) { width: 20rem; height: 20rem; left: 8%; bottom: -10rem; background: var(--color-accent); opacity: .3; animation-duration: 23s; }
+  .aurora i:nth-child(3) { width: 14rem; height: 14rem; right: 30%; top: 40%; background: var(--color-violet-soft); opacity: .22; animation-duration: 28s; }
+  @keyframes drift { to { transform: translate3d(-3rem, 2.5rem, 0) scale(1.15); } }
+
+  /* The handover journey */
+  .journey { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: 1fr minmax(2rem, 1fr) 1fr minmax(2rem, 1fr) 1fr; align-items: start; }
+  .stage { position: relative; display: grid; gap: var(--space-1); padding-top: var(--space-8); }
+  .node { position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px rgba(127,211,226,.18), 0 0 24px var(--color-accent); transform: translateY(-50%); }
+  .stage:last-child .node { background: transparent; border: 2px dashed var(--color-violet-soft); box-shadow: none; animation: none; }
+  .sn { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); color: var(--color-accent); }
+  .stage strong { font-family: var(--font-display); font-size: var(--text-lg); }
+  .sd { color: var(--color-on-ink-muted); font-size: var(--text-sm); max-width: 22ch; }
+  .link { position: relative; height: 2px; }
+  .link.solid { background: linear-gradient(90deg, var(--color-accent), var(--color-accent)); background-size: 200% 100%; transform-origin: left; animation: grow 1.4s var(--ease-out) .4s both; }
+  .link.solid::after { content: ''; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #fff; animation: travel 3.2s ease-in-out 1.6s infinite; }
+  .link.gap { background: repeating-linear-gradient(90deg, var(--color-violet-soft) 0 6px, transparent 6px 14px); opacity: .85; animation: fadein 1s ease 1.2s both; }
+  .tag { position: absolute; left: 50%; top: -2.1rem; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-ink); background: var(--color-violet-soft); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+  @keyframes fadein { from { opacity: 0; } }
+  @media (max-width: 44rem) {
+    .journey { grid-template-columns: 1fr; margin-top: var(--space-16); padding-left: var(--space-6); border-left: 0; }
+    .stage { padding: 0 0 0 var(--space-6); }
+    .node { top: 0.55rem; left: -7px; }
+    .link { width: 2px; height: 3.5rem; margin-left: -1px; }
+    .link.solid { transform-origin: top; }
+    .link.gap { background: repeating-linear-gradient(180deg, var(--color-violet-soft) 0 6px, transparent 6px 14px); }
+    .link.solid::after { animation: none; display: none; }
+    .tag { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+  }
+
+  /* Pillars */
+  .head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-8); }
+  .head h2 { margin: 0; }
+  .all { font-weight: 600; text-decoration: none; }
+  .pillars { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: var(--space-8); }
+  .pillar { padding-top: var(--space-6); border-top: 1px solid var(--color-line); position: relative; }
+  .pillar::before { content: ''; position: absolute; top: -1px; left: 0; width: 3rem; height: 3px; background: var(--gradient-brand); }
+  .idx { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent-strong); letter-spacing: var(--tracking-label); }
+  .pillar h3 { font-size: var(--text-xl); margin-top: var(--space-2); }
+  .pillar p { color: var(--color-text-muted); }
+
+  .tint { background: linear-gradient(180deg, #ece9f8, var(--color-paper)); }
+
+  .principles { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .principles li { padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  .principles p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  /* Closing band */
+  .cta-band { position: relative; overflow: hidden; background: var(--gradient-hero); color: var(--color-on-ink); padding-block: var(--space-24); }
+  .cta-band .inner { position: relative; z-index: 1; }
+  .cta-band .eyebrow { color: var(--color-accent); }
+  .cta-band h2 { max-width: 20ch; }
+  .cta-band p { color: var(--color-on-ink-muted); }
+  .cta-band p a { color: var(--color-accent); }
+  .cta-band .btn { margin-top: var(--space-4); }
 </style>

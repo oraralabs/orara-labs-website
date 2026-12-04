@@ -5,19 +5,24 @@ import Base from '../../layouts/Base.astro';
 const chapters = (await getCollection('method')).sort((a, b) => a.data.chapter - b.data.chapter);
 ---
 <Base title="Method guide" description="An open guide to implementing health technology so it sticks. Draft v0.">
-  <section class="section first">
+  <section class="page-head">
     <div class="container">
       <p class="eyebrow">Method guide · Draft v0</p>
       <h1>How to implement health technology so it sticks.</h1>
       <p class="lede">An open guide, written in public. This is a first draft. Chapters are marked as drafts or outlines, and will change.</p>
-      <ol class="chapters">
-        {chapters.map((c) => (
-          <li>
-            <a href={`/method/${c.id}`}>
-              <span class="meta">{c.data.part} · {c.data.status === 'outline' ? 'Outline' : 'Draft'}</span>
-              <h3>{c.data.title}</h3>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ol class="parts">
+        {chapters.map((c, i) => (
+          <li class="reveal" style={`--d:${i * 60}ms`}>
+            <span class="n">{String(c.data.chapter).padStart(2, '0')}</span>
+            <div>
+              <p class="eyebrow">{c.data.part} · {c.data.status === 'outline' ? 'Outline' : 'Draft'}</p>
+              <h3><a href={`/method/${c.id}`}>{c.data.title}</a></h3>
               <p>{c.data.summary}</p>
-            </a>
+            </div>
           </li>
         ))}
       </ol>
@@ -26,14 +31,10 @@ const chapters = (await getCollection('method')).sort((a, b) => a.data.chapter -
   </section>
 </Base>
 <style>
-  .first { border-top: 0; }
-  h1 { font-size: var(--text-2xl); max-width: 24ch; }
-  .lede { font-size: var(--text-lg); color: var(--color-text-muted); }
-  .chapters { list-style: none; padding: 0; margin: var(--space-8) 0; display: grid; gap: var(--space-4); }
-  .chapters a { display: block; padding: var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius); background: #fff; color: inherit; text-decoration: none; }
-  .chapters a:hover { border-color: var(--color-accent-strong); }
-  .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-accent-strong); }
-  h3 { margin-top: var(--space-2); }
-  p { margin: 0; }
-  .chapters p { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .parts { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: var(--space-4); }
+  .parts li { display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-4); align-items: start; padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .n { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .parts h3 { margin: 0 0 var(--space-1); }
+  .parts p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+  .parts .eyebrow { margin-bottom: var(--space-1); }
 </style>

@@ -10,19 +10,21 @@ const { item } = Astro.props;
 const { Content } = await render(item);
 ---
 <Base title={item.data.title} description={item.data.summary}>
-  <article class="section first">
+  <section class="page-head">
     <div class="container">
       <p class="eyebrow">Method guide · {item.data.part} · {item.data.status === 'outline' ? 'Outline' : 'Draft v0'}</p>
       <h1>{item.data.title}</h1>
       <p class="lede">{item.data.summary}</p>
-      <div class="body"><Content /></div>
-      <p><a href="/method">Back to the guide</a></p>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose"><Content /></div>
+      <p class="back"><a href="/method">← Back to the guide</a></p>
     </div>
   </article>
 </Base>
 <style>
-  .first { border-top: 0; }
-  h1 { font-size: var(--text-2xl); max-width: 24ch; }
-  .lede { font-size: var(--text-lg); color: var(--color-text-muted); }
-  .body { margin-block: var(--space-8); }
+  .section { padding-top: var(--space-16); }
+  .back { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-line); font-weight: 600; }
 </style>
