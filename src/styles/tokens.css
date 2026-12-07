@@ -1,45 +1,37 @@
-/* Orara Labs design tokens. Change values here, not in components. */
+/* Orara Labs design tokens. Change values here, not in components.
+   Direction: editorial, type-led, warm paper and ink, one accent (vermilion). */
 :root {
-  /* Colour: deep ink and violet from the 2025 site, cyan from the logo mark */
-  --color-ink: #0b0020;
-  --color-ink-2: #150836;
-  --color-ink-3: #231152;
-  --color-paper: #f6f5fb;
-  --color-surface: #ffffff;
-  --color-text: #17112b;
-  --color-text-muted: #5a5474;
-  --color-line: #e3e0ee;
-  --color-accent: #7fd3e2;        /* logo cyan */
-  --color-accent-strong: #167a91; /* cyan with AA contrast on paper */
-  --color-violet: #5a2be0;
-  --color-violet-soft: #a78bfa;
-  --color-on-ink: #f2effa;
-  --color-on-ink-muted: #b4aed0;
-  --color-line-on-ink: rgba(255, 255, 255, 0.12);
-  --color-glass: rgba(11, 0, 32, 0.62);
+  /* Colour */
+  --color-paper: #f3efe6;         /* warm off-white page */
+  --color-surface: #faf7f0;       /* slightly lifted panels */
+  --color-ink: #1b1915;           /* near-black, warm */
+  --color-ink-2: #2a2721;
+  --color-text: #1b1915;
+  --color-text-muted: #5c564b;    /* AA on paper */
+  --color-line: #d4ccba;          /* hairlines */
+  --color-rule: #1b1915;          /* strong rules */
+  --color-accent: #b5391a;        /* vermilion, AA on paper */
+  --color-accent-on-ink: #ff8a5f; /* same hue, for dark panels */
+  --color-on-ink: #f3efe6;
+  --color-on-ink-muted: #b8b1a2;
 
-  --gradient-brand: linear-gradient(100deg, var(--color-accent) 0%, var(--color-violet-soft) 100%);
-  --gradient-hero:
-    radial-gradient(60rem 36rem at 80% -10%, rgba(90, 43, 224, 0.55), transparent 60%),
-    radial-gradient(44rem 30rem at 0% 110%, rgba(127, 211, 226, 0.28), transparent 60%),
-    var(--color-ink);
-
-  /* Type */
-  --font-display: 'Montserrat Alternates', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Type: Newsreader (display and long-form), Instrument Sans (UI and body), IBM Plex Mono (labels) */
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: clamp(2rem, 4.2vw, 3rem);
-  --text-hero: clamp(2.6rem, 7.2vw, 5.4rem);
-  --leading-tight: 1.04;
-  --leading-snug: 1.25;
-  --leading-body: 1.65;
-  --tracking-tight: -0.025em;
-  --tracking-label: 0.14em;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 4vw, 3rem);
+  --text-3xl: clamp(2.4rem, 5.6vw, 4.25rem);
+  --text-hero: clamp(3rem, 9.5vw, 8rem);
+  --leading-tight: 0.98;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-tight: -0.028em;
+  --tracking-label: 0.1em;
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -54,20 +46,16 @@
   --space-32: 8rem;
 
   /* Layout */
-  --measure: 66ch;
-  --container: 74rem;
-  --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --radius: 14px;
-  --radius-lg: 22px;
-  --header-h: 4.25rem;
-
-  /* Elevation */
-  --shadow-card: 0 1px 2px rgba(23, 17, 43, 0.06), 0 12px 32px -12px rgba(58, 16, 176, 0.18);
-  --shadow-lift: 0 2px 4px rgba(23, 17, 43, 0.08), 0 28px 48px -16px rgba(58, 16, 176, 0.35);
+  --measure: 62ch;
+  --container: 80rem;
+  --rail: 13rem;                  /* left label column on wide screens */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --radius: 2px;
+  --radius-lg: 2px;
+  --header-h: 4rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-base: 320ms;
-  --dur-slow: 900ms;
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
 }
