@@ -76,6 +76,17 @@ const principles = [
     </div>
   </section>
 
+  <section class="section" id="handover-audit">
+    <div class="container audit">
+      <div>
+        <p class="eyebrow reveal">Handover Audit</p>
+        <h2 class="reveal">Is your service desk ready for AI routing?</h2>
+        <p class="reveal">A fixed-price diagnostic of how information enters a health service desk. A scored report and the top 3 fixes, for managed service providers and ServiceNow and Jira Service Management partners.</p>
+      </div>
+      <a class="btn btn-primary reveal" href="/handover-audit">See the Handover Audit</a>
+    </div>
+  </section>
+
   <section class="section" id="principles">
     <div class="container">
       <p class="eyebrow reveal">How we work</p>
@@ -160,6 +171,10 @@ const principles = [
   .principles { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .principles li { padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
   .principles p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  .audit { display: flex; justify-content: space-between; align-items: end; gap: var(--space-8); flex-wrap: wrap; padding: var(--space-8); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); }
+  .audit > div { max-width: 44rem; }
+  .audit p:last-child { color: var(--color-text-muted); margin-bottom: 0; }
 
   /* Closing band */
   .cta-band { position: relative; overflow: hidden; background: var(--gradient-hero); color: var(--color-on-ink); padding-block: var(--space-24); }
