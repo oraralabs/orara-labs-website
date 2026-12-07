@@ -5,7 +5,7 @@ import HandoverDemo from '../components/HandoverDemo.astro';
 <Base title="Demo: the handover" description="A short interactive demo on synthetic data. Run a fictional hospital rollout and see where it stalls between go-live and everyday use.">
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">Interactive demo · v1</p>
+      <p class="label">Interactive demo · v1</p>
       <h1>The handover</h1>
       <p class="lede">You are the implementation lead for a fictional hospital rolling out a fictional bedside charting system. Make five decisions. Then see what the dashboard says, and what actually happened on the ward.</p>
       <p class="note">Everything here is invented: the hospital, the product, the numbers. It is a toy model that shows how implementation choices play out. It is not research output and it does not use any real organisation's data.</p>
@@ -19,6 +19,5 @@ import HandoverDemo from '../components/HandoverDemo.astro';
 </Base>
 
 <style>
-  .note { font-size: var(--text-sm); color: var(--color-on-ink-muted); max-width: 60ch; }
-  .stage { padding-block: var(--space-12) var(--space-8); }
+    .stage { padding-block: 0 var(--space-24); }
 </style>

@@ -227,50 +227,49 @@
 </script>
 
 <style is:global>
-  .demo { background: var(--color-ink); color: #ece9f5; border-radius: calc(var(--radius) * 2); padding: var(--space-8); position: relative; overflow: clip; }
-  .demo::before { content: ''; position: absolute; inset: -40% 0 auto auto; width: 60%; aspect-ratio: 1; background: radial-gradient(closest-side, var(--color-violet), transparent); opacity: 0.45; pointer-events: none; }
+  .demo { background: var(--color-ink); color: #ece7dc; border-radius: var(--radius); padding: var(--space-8); position: relative; overflow: clip; }
   .demo > * { position: relative; }
   .demo .rail { height: 4px; background: var(--color-ink-2); border-radius: 99px; margin-bottom: var(--space-8); }
-  .demo .rail-fill { height: 100%; width: 0; background: var(--color-accent); border-radius: 99px; transition: width 0.4s ease; }
-  .demo .when { font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-3); }
+  .demo .rail-fill { height: 100%; width: 0; background: var(--color-accent-on-ink); border-radius: 99px; transition: width 0.4s ease; }
+  .demo .when { font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-on-ink); margin-bottom: var(--space-3); }
   .demo h2 { color: #fff; font-size: var(--text-xl); max-width: 30ch; outline: none; }
   .demo h3 { color: #fff; margin-top: var(--space-8); }
-  .demo .scene { color: #c9c3dc; max-width: 62ch; }
-  .demo .muted { color: #a39cb8; }
-  .demo .consequence { background: var(--color-ink-2); border-left: 3px solid var(--color-accent); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: var(--space-8); font-size: var(--text-sm); }
-  .demo .consequence span { display: block; font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+  .demo .scene { color: #cfc8b8; max-width: 62ch; }
+  .demo .muted { color: #a89f8e; }
+  .demo .consequence { background: var(--color-ink-2); border-left: 3px solid var(--color-accent-on-ink); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: var(--space-8); font-size: var(--text-sm); }
+  .demo .consequence span { display: block; font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-on-ink); }
   .demo .options { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: var(--space-6); }
-  .demo .opt { text-align: left; font: inherit; color: inherit; background: var(--color-ink-2); border: 1px solid rgba(127, 211, 226, 0.25); border-radius: var(--radius); padding: var(--space-4); cursor: pointer; display: grid; gap: var(--space-2); transition: border-color 0.15s, transform 0.15s, background 0.15s; }
+  .demo .opt { text-align: left; font: inherit; color: inherit; background: var(--color-ink-2); border: 1px solid rgba(243, 239, 230, 0.22); border-radius: var(--radius); padding: var(--space-4); cursor: pointer; display: grid; gap: var(--space-2); transition: border-color 0.15s, transform 0.15s, background 0.15s; }
   .demo .opt b { font-family: var(--font-display); font-size: var(--text-base); color: #fff; }
-  .demo .opt span { font-size: var(--text-sm); color: #b9b2d0; }
-  .demo .opt:hover { border-color: var(--color-accent); background: #231048; transform: translateY(-2px); }
-  .demo .opt:focus-visible, .demo .again:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .demo .opt span { font-size: var(--text-sm); color: #bdb5a4; }
+  .demo .opt:hover { border-color: var(--color-accent-on-ink); background: #36322a; transform: translateY(-2px); }
+  .demo .opt:focus-visible, .demo .again:focus-visible { outline: 3px solid var(--color-accent-on-ink); outline-offset: 2px; }
   .demo .gauges { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1); }
-  .demo .gauge span { font-size: var(--text-xs); color: #a39cb8; display: block; margin-bottom: var(--space-2); }
+  .demo .gauge span { font-size: var(--text-xs); color: #a89f8e; display: block; margin-bottom: var(--space-2); }
   .demo .gauge i { display: block; height: 6px; background: var(--color-ink-2); border-radius: 99px; overflow: hidden; }
-  .demo .gauge b { display: block; height: 100%; width: 0; background: var(--color-accent); transition: width 0.5s ease; }
+  .demo .gauge b { display: block; height: 100%; width: 0; background: var(--color-accent-on-ink); transition: width 0.5s ease; }
   .demo .stats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-block: var(--space-6); }
   .demo .stats div { background: var(--color-ink-2); border-radius: var(--radius); padding: var(--space-4); }
-  .demo .stats strong { display: block; font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-accent); line-height: 1; margin-bottom: var(--space-2); }
-  .demo .stats span { font-size: var(--text-sm); color: #b9b2d0; }
+  .demo .stats strong { display: block; font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-accent-on-ink); line-height: 1; margin-bottom: var(--space-2); }
+  .demo .stats span { font-size: var(--text-sm); color: #bdb5a4; }
   .demo .chart svg { width: 100%; height: auto; display: block; }
   .demo .chart .grid { stroke: rgba(255, 255, 255, 0.08); }
-  .demo .chart .tick { fill: #a39cb8; font-size: 11px; font-family: var(--font-body); }
+  .demo .chart .tick { fill: #a89f8e; font-size: 11px; font-family: var(--font-body); }
   .demo .chart .mark { stroke: rgba(255, 255, 255, 0.25); stroke-dasharray: 4 4; }
-  .demo .chart .l-login { fill: none; stroke: #a39cb8; stroke-width: 2; stroke-dasharray: 6 4; }
-  .demo .chart .l-used { fill: none; stroke: var(--color-accent); stroke-width: 3; }
+  .demo .chart .l-login { fill: none; stroke: #a89f8e; stroke-width: 2; stroke-dasharray: 6 4; }
+  .demo .chart .l-used { fill: none; stroke: var(--color-accent-on-ink); stroke-width: 3; }
   .demo .chart .gap { fill: rgba(224, 161, 0, 0.22); }
-  .demo .legend { font-size: var(--text-xs); color: #b9b2d0; max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+  .demo .legend { font-size: var(--text-xs); color: #bdb5a4; max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
   .demo .k { display: inline-block; width: 1.5rem; height: 0; border-top: 3px solid; margin-right: var(--space-2); vertical-align: middle; }
-  .demo .k-login { border-color: #a39cb8; border-top-style: dashed; }
-  .demo .k-used { border-color: var(--color-accent); }
+  .demo .k-login { border-color: #a89f8e; border-top-style: dashed; }
+  .demo .k-used { border-color: var(--color-accent-on-ink); }
   .demo .k-gap { height: 0.7rem; border: 0; background: rgba(224, 161, 0, 0.5); border-radius: 2px; }
-  .demo ul { padding-left: 1.2rem; color: #d8d3e8; }
+  .demo ul { padding-left: 1.2rem; color: #ddd7c9; }
   .demo li { margin-bottom: var(--space-2); }
-  .demo .fine { font-size: var(--text-xs); color: #a39cb8; margin-top: var(--space-6); }
+  .demo .fine { font-size: var(--text-xs); color: #a89f8e; margin-top: var(--space-6); }
   .demo .actions { display: flex; gap: var(--space-6); align-items: center; flex-wrap: wrap; margin-top: var(--space-4); }
-  .demo .actions a { color: var(--color-accent); }
-  .demo .again { font: inherit; font-size: var(--text-sm); padding: var(--space-3) var(--space-6); background: var(--color-accent); color: var(--color-ink); border: 0; border-radius: 999px; cursor: pointer; font-weight: 600; }
+  .demo .actions a { color: var(--color-accent-on-ink); }
+  .demo .again { font: inherit; font-size: var(--text-sm); padding: var(--space-3) var(--space-6); background: var(--color-accent-on-ink); color: var(--color-ink); border: 0; border-radius: 0; cursor: pointer; font-weight: 600; }
   .demo .again:hover { background: #fff; }
   @media (max-width: 40rem) { .demo { padding: var(--space-6) var(--space-4); } }
   @media (prefers-reduced-motion: reduce) { .demo * { transition: none !important; } }

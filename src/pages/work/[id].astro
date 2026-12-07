@@ -12,19 +12,21 @@ const { Content } = await render(item);
 <Base title={item.data.title} description={item.data.summary}>
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">{item.data.kind} · {item.data.year}</p>
+      <p class="label">{item.data.kind} · {item.data.year}</p>
       <h1>{item.data.title}</h1>
       <p class="lede">{item.data.summary}</p>
     </div>
   </section>
   <article class="section">
-    <div class="container">
+    <div class="container split">
+      <p class="label"><a href="/work">Work</a></p>
+      <div>
       <div class="prose"><Content /></div>
       <p class="back"><a href="/work">← Back to all work</a></p>
+      </div>
     </div>
   </article>
 </Base>
 <style>
-  .section { padding-top: var(--space-16); }
-  .back { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-line); font-weight: 600; }
+  .back { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-line); font-size: var(--text-sm); font-weight: 600; }
 </style>

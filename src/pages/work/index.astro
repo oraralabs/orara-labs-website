@@ -2,15 +2,42 @@
 import Base from '../../layouts/Base.astro';
 import WorkList from '../../components/WorkList.astro';
 ---
-<Base title="Work" description="Research, talks and writing from Orara Labs.">
+<Base title="Work" description="Orara Labs products in development, the Handover Audit service, and research and writing.">
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">Work</p>
-      <h1>Research, talks and writing.</h1>
-      <p class="lede">What Orara Labs has studied and shared so far.</p>
+      <p class="label">Work</p>
+      <h1>Products, services and research.</h1>
+      <p class="lede">Orara Labs is the parent. Products are built as separate companies. Services are offered by Orara Labs directly.</p>
     </div>
   </section>
+
   <section class="section">
-    <div class="container"><WorkList /></div>
+    <div class="container split">
+      <p class="label"><b>01</b>Products</p>
+      <div>
+        <ol class="index">
+          <li><div class="row"><span class="n">P1</span><span><h3>[Product 1]</h3><p>A separate product company. Name and details to follow. No screenshots or figures until there is something real to show.</p></span><span class="tag">In development</span></div></li>
+          <li><div class="row"><span class="n">P2</span><span><h3>[Product 2]</h3><p>A second product company, later. Name and details to follow.</p></span><span class="tag">In development</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <p class="label"><b>02</b>Services</p>
+      <div>
+        <ol class="index">
+          <li><a href="/handover-audit"><span class="n">S1</span><span><h3>The Handover Audit</h3><p>A fixed-scope diagnostic of how information enters a health service desk. A scored report and the top 3 fixes.</p></span><span class="tag">Orara Labs</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <p class="label"><b>03</b>Research and writing</p>
+      <div><WorkList /></div>
+    </div>
   </section>
 </Base>
