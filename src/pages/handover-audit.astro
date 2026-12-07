@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+
+const audience = [
+  'Managed service providers that run service desks for health organisations.',
+  'ServiceNow and Jira Service Management partners that implement or support health service desks.',
+  'Teams about to add AI routing or triage to a health service desk, and wanting to know if the intake is ready for it.',
+];
+const included = [
+  { t: 'Intake review', d: 'Ticket forms, categories, required fields and routing rules, read as a person logging a ticket would meet them.' },
+  { t: 'Free-text quality', d: 'How specific, complete and usable the descriptions are, measured on a sample of tickets.' },
+  { t: 'Scored report', d: 'A clear score across the areas above, with the evidence behind each one.' },
+  { t: 'Top 3 fixes', d: 'The three changes most likely to improve routing and resolution, ranked, with the reasoning for each.' },
+];
+const steps = [
+  { t: 'Scope', d: 'A short call to agree the service desk, the sample and what you want to learn.' },
+  { t: 'Sample', d: 'You share a synthetic or de-identified sample of tickets and your form and category set.' },
+  { t: 'Assess', d: 'We score the intake using the open Orara method guide and review the free text.' },
+  { t: 'Report', d: 'You receive the scored report and the top 3 fixes, and we walk you through them.' },
+];
+---
+<Base title="The Handover Audit" description="A fixed-scope diagnostic of how information enters a health service desk. A scored report and the top 3 fixes.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Offer · register interest</p>
+      <h1>The Handover Audit</h1>
+      <p class="lede">A fixed-scope diagnostic of how information enters a health service desk: ticket forms, categories, intake fields and free-text quality. You get a scored report and the top 3 fixes.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#register">Register interest</a>
+        <a class="btn btn-ghost" href="/method">Read the method guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Who it is for</p>
+      <h2>Teams that run or support health service desks.</h2>
+      <ul class="list">
+        {audience.map((a) => <li>{a}</li>)}
+      </ul>
+      <p>The audit is not tied to one country or one health system. If your desk handles health service requests, it applies.</p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="container narrow">
+      <p class="eyebrow">The problem</p>
+      <h2>Fix the information before you fix the model.</h2>
+      <p>Routing AI learns from the tickets it is given. If those tickets are vague, missing fields or filed under the wrong category, the model learns the same habits. It does not fix the routing problem. It misroutes faster.</p>
+      <p>The cause usually sits at the point of entry: a form that does not ask the right question, categories that overlap, free text that says "not working". That is where the audit looks.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What is included</p>
+      <h2>What you get.</h2>
+      <div class="grid">
+        {included.map((i, n) => (
+          <div class="card">
+            <span class="idx">{String(n + 1).padStart(2, '0')}</span>
+            <h3>{i.t}</h3>
+            <p>{i.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="delivered"><strong>Delivered:</strong> a written report and a walkthrough session. The scoring approach is built on the open <a href="/method">Orara method guide</a>, so you can see how every score was reached.</p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps.</h2>
+      <ol class="steps">
+        {steps.map((s, n) => (
+          <li>
+            <span class="idx">{String(n + 1).padStart(2, '0')}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Data handling</p>
+      <h2>Your data stays yours.</h2>
+      <p>The audit runs on a synthetic or de-identified sample. We do not need patient records, and we do not keep your data after the engagement.</p>
+      <p>Any sample is handled only inside an isolated, secure environment, with access limited to the work and the data removed when it ends. The exact set-up is agreed with you at scoping.</p>
+    </div>
+  </section>
+
+  <section class="cta-band" id="register">
+    <div class="container inner narrow">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Register interest.</h2>
+      <p>Tell us about your service desk and we will come back to arrange a scoping call. Email <a href="mailto:hello@oraralabs.com?subject=Handover%20Audit">hello@oraralabs.com</a>.</p>
+      <a class="btn btn-primary" href="mailto:hello@oraralabs.com?subject=Handover%20Audit">Register interest</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .narrow { max-width: 48rem; }
+  .tint { background: linear-gradient(180deg, #ece9f8, var(--color-paper)); }
+  .list { padding-left: var(--space-6); color: var(--color-text-muted); }
+  .list li { margin-bottom: var(--space-2); }
+  .grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: var(--space-8); }
+  .card { padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .card p, .steps p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+  .idx { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent-strong); letter-spacing: var(--tracking-label); }
+  .card h3, .steps h3 { font-size: var(--text-xl); margin-top: var(--space-2); }
+  .delivered { margin-top: var(--space-8); max-width: 60ch; }
+  .steps { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .steps li { padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+  .cta-band { background: var(--gradient-hero); color: var(--color-on-ink); padding-block: var(--space-24); }
+  .cta-band .eyebrow { color: var(--color-accent); }
+  .cta-band p { color: var(--color-on-ink-muted); }
+  .cta-band p a { color: var(--color-accent); }
+  .cta-band .btn { margin-top: var(--space-4); }
+</style>
